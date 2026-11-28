@@ -5,6 +5,7 @@ using Amazon.S3;
 
 using Choco.Application.Abstractions.Authentication;
 using Choco.Application.Abstractions.Authorization;
+using Choco.Application.Abstractions.Jobs;
 using Choco.Application.Abstractions.Storage;
 using Choco.Domain.AuditLogs;
 using Choco.Domain.CommentReactions;
@@ -22,6 +23,7 @@ using Choco.Domain.UserFollows;
 using Choco.Domain.Users;
 using Choco.Infrastructure.Authentication;
 using Choco.Infrastructure.Health;
+using Choco.Infrastructure.Jobs;
 using Choco.Infrastructure.Options;
 using Choco.Infrastructure.Persistence;
 using Choco.Infrastructure.Persistence.Interceptors;
@@ -118,6 +120,16 @@ public static class DependencyInjection
         });
 
         services.AddSingleton<IObjectStorage, S3ObjectStorage>();
+
+        services.AddOptions<JobsOptions>()
+            .Bind(configuration.GetSection(JobsOptions.SectionName))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+
+        services.AddSingleton<JobTypes>();
+        services.AddScoped<IJobQueue, JobQueue>();
+        services.AddSingleton<JobProcessor>();
+        services.AddHostedService<JobWorker>();
 
         services.AddHealthChecks()
             .AddCheck<DatabaseHealthCheck>("database", tags: [HealthCheckTags.Ready], timeout: ReadinessTimeout)

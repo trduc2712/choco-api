@@ -2,23 +2,24 @@
 
 ## Tables
 
-| Name                                                    | Columns | Comment                                                                                                                            | Type       |
-| ------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| [public.audit_logs](public.audit_logs.md)               | 17      | Append-only record of who did what to which object. One row per successful action of a user or the system; rows are never changed. | BASE TABLE |
-| [public.comment_reactions](public.comment_reactions.md) | 5       | Likes and dislikes that users give to comments, at most one per user and comment.                                                  | BASE TABLE |
-| [public.comments](public.comments.md)                   | 11      | Comments that users write on posts.                                                                                                | BASE TABLE |
-| [public.conversations](public.conversations.md)         | 7       | Direct conversations between two users.                                                                                            | BASE TABLE |
-| [public.feedback_entries](public.feedback_entries.md)   | 14      | Bug reports and suggestions about the app that signed-in users send, waiting for or finished with an administrator's triage.       | BASE TABLE |
-| [public.messages](public.messages.md)                   | 7       | Text messages that users send in direct conversations.                                                                             | BASE TABLE |
-| [public.notifications](public.notifications.md)         | 8       | Things that happened to a user, such as a new follower, shown to that user.                                                        | BASE TABLE |
-| [public.post_likes](public.post_likes.md)               | 4       | Active likes that users give to posts.                                                                                             | BASE TABLE |
-| [public.posts](public.posts.md)                         | 7       | Text posts that users publish.                                                                                                     | BASE TABLE |
-| [public.reports](public.reports.md)                     | 12      | Reports from users about a post or another user, waiting for or finished with a moderator's decision.                              | BASE TABLE |
-| [public.roles](public.roles.md)                         | 11      | Named sets of permissions that users can hold. Roles and their permissions can change while the system runs.                       | BASE TABLE |
-| [public.user_blocks](public.user_blocks.md)             | 4       | Active blocks between users.                                                                                                       | BASE TABLE |
-| [public.user_follows](public.user_follows.md)           | 4       | Active follow relationships between users.                                                                                         | BASE TABLE |
-| [public.user_roles](public.user_roles.md)               | 5       | Roles assigned to users, besides the default role that every signed-in user has.                                                   | BASE TABLE |
-| [public.users](public.users.md)                         | 14      | People who use choco-api. Sign-in lives in Clerk; each row is the local copy of one Clerk user.                                    | BASE TABLE |
+| Name                                                    | Columns | Comment                                                                                                                                                                   | Type       |
+| ------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| [public.audit_logs](public.audit_logs.md)               | 17      | Append-only record of who did what to which object. One row per successful action of a user or the system; rows are never changed.                                        | BASE TABLE |
+| [public.comment_reactions](public.comment_reactions.md) | 5       | Likes and dislikes that users give to comments, at most one per user and comment.                                                                                         | BASE TABLE |
+| [public.comments](public.comments.md)                   | 11      | Comments that users write on posts.                                                                                                                                       | BASE TABLE |
+| [public.conversations](public.conversations.md)         | 7       | Direct conversations between two users.                                                                                                                                   | BASE TABLE |
+| [public.feedback_entries](public.feedback_entries.md)   | 14      | Bug reports and suggestions about the app that signed-in users send, waiting for or finished with an administrator's triage.                                              | BASE TABLE |
+| [public.jobs](public.jobs.md)                           | 9       | Background work waiting to run, saved in the same transaction as the change that caused it. A row is deleted when its work succeeds and kept when it has failed for good. | BASE TABLE |
+| [public.messages](public.messages.md)                   | 7       | Text messages that users send in direct conversations.                                                                                                                    | BASE TABLE |
+| [public.notifications](public.notifications.md)         | 8       | Things that happened to a user, such as a new follower, shown to that user.                                                                                               | BASE TABLE |
+| [public.post_likes](public.post_likes.md)               | 4       | Active likes that users give to posts.                                                                                                                                    | BASE TABLE |
+| [public.posts](public.posts.md)                         | 7       | Text posts that users publish.                                                                                                                                            | BASE TABLE |
+| [public.reports](public.reports.md)                     | 12      | Reports from users about a post or another user, waiting for or finished with a moderator's decision.                                                                     | BASE TABLE |
+| [public.roles](public.roles.md)                         | 11      | Named sets of permissions that users can hold. Roles and their permissions can change while the system runs.                                                              | BASE TABLE |
+| [public.user_blocks](public.user_blocks.md)             | 4       | Active blocks between users.                                                                                                                                              | BASE TABLE |
+| [public.user_follows](public.user_follows.md)           | 4       | Active follow relationships between users.                                                                                                                                | BASE TABLE |
+| [public.user_roles](public.user_roles.md)               | 5       | Roles assigned to users, besides the default role that every signed-in user has.                                                                                          | BASE TABLE |
+| [public.users](public.users.md)                         | 14      | People who use choco-api. Sign-in lives in Clerk; each row is the local copy of one Clerk user.                                                                           | BASE TABLE |
 
 ## Stored procedures and functions
 
@@ -128,6 +129,17 @@ erDiagram
   varchar_2000_ message
   timestamp_with_time_zone modified_at
   varchar_32_ status
+}
+"public.jobs" {
+  integer attempts
+  timestamp_with_time_zone created_at
+  timestamp_with_time_zone failed_at
+  uuid id
+  varchar_2000_ last_error
+  timestamp_with_time_zone locked_until
+  jsonb payload
+  timestamp_with_time_zone run_after
+  varchar_200_ type
 }
 "public.messages" {
   uuid client_message_id

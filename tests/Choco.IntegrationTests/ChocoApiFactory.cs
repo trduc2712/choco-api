@@ -1,4 +1,5 @@
 using Choco.Application.Abstractions.Authentication;
+using Choco.Infrastructure.Jobs;
 using Choco.Infrastructure.Persistence;
 using Choco.Infrastructure.Persistence.Seeding;
 using Choco.IntegrationTests.Authentication;
@@ -69,6 +70,7 @@ public class ChocoApiFactory : WebApplicationFactory<Program>, IAsyncLifetime, I
         {
             services.Remove(services.Single(descriptor =>
                 descriptor.ImplementationType == typeof(AdministratorBootstrapHostedService)));
+            services.Remove(services.Single(descriptor => descriptor.ImplementationType == typeof(JobWorker)));
             services.Replace(ServiceDescriptor.Singleton<TimeProvider>(TimeProvider));
             services.ConfigureDbContext<ChocoDbContext>(options => options.AddInterceptors(DbCommands));
             services.AddHttpClient(nameof(IIdentityProvider))
