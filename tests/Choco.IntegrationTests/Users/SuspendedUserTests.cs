@@ -49,7 +49,8 @@ public sealed class SuspendedUserTests : IClassFixture<ChocoApiFactory>, IAsyncL
         { "PUT", $"/api/v1/me/notifications/{Id}/read", null },
         { "PUT", $"/api/v1/me/conversations/{Id}/read", """{"sequence":1}""" },
         { "PUT", "/api/v1/me/notifications/read", null },
-        { "POST", "/api/v1/feedback", Feedback }
+        { "POST", "/api/v1/feedback", Feedback },
+        { "POST", "/api/v1/media", """{"contentType":"image/webp","size":1024}""" }
     };
 
     public async ValueTask InitializeAsync()

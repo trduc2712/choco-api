@@ -123,7 +123,8 @@ public sealed class S3ObjectStorageTests : IDisposable
     {
         S3ObjectStorage storage = CreateStorage(TimeProvider.System);
         Uri url = await storage.CreateUploadUrlAsync(
-            "url-uploaded-object", "image/webp", TimeSpan.FromMinutes(10), TestContext.Current.CancellationToken);
+            "url-uploaded-object", "image/webp", "content".Length, TimeSpan.FromMinutes(10),
+            TestContext.Current.CancellationToken);
         using ByteArrayContent body = CreateBody("content", "image/webp");
 
         using HttpResponseMessage response = await _httpClient.PutAsync(url, body, TestContext.Current.CancellationToken);
@@ -140,8 +141,23 @@ public sealed class S3ObjectStorageTests : IDisposable
     {
         S3ObjectStorage storage = CreateStorage(TimeProvider.System);
         Uri url = await storage.CreateUploadUrlAsync(
-            "rejected-upload-object", "image/webp", TimeSpan.FromMinutes(10), TestContext.Current.CancellationToken);
+            "rejected-upload-object", "image/webp", "content".Length, TimeSpan.FromMinutes(10),
+            TestContext.Current.CancellationToken);
         using ByteArrayContent body = CreateBody("content", "text/plain");
+
+        using HttpResponseMessage response = await _httpClient.PutAsync(url, body, TestContext.Current.CancellationToken);
+
+        response.StatusCode.Should().Be(HttpStatusCode.Forbidden);
+    }
+
+    [Fact]
+    public async Task UploadUrl_WithOtherContentLength_IsRejected()
+    {
+        S3ObjectStorage storage = CreateStorage(TimeProvider.System);
+        Uri url = await storage.CreateUploadUrlAsync(
+            "longer-upload-object", "image/webp", "content".Length, TimeSpan.FromMinutes(10),
+            TestContext.Current.CancellationToken);
+        using ByteArrayContent body = CreateBody("content-longer", "image/webp");
 
         using HttpResponseMessage response = await _httpClient.PutAsync(url, body, TestContext.Current.CancellationToken);
 

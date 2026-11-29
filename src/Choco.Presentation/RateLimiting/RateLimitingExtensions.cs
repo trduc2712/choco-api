@@ -48,7 +48,9 @@ internal static class RateLimitingExtensions
                     CreateEndpointLimiter<FeedbackSubmissionLimitAttribute>(
                         rateLimiting.Value.FeedbackPerDay, TimeSpan.FromDays(1)),
                     CreateEndpointLimiter<DirectMessageSendLimitAttribute>(
-                        rateLimiting.Value.DirectMessagesPerMinute, TimeSpan.FromMinutes(1)));
+                        rateLimiting.Value.DirectMessagesPerMinute, TimeSpan.FromMinutes(1)),
+                    CreateEndpointLimiter<MediaUploadLimitAttribute>(
+                        rateLimiting.Value.MediaUploadsPerDay, TimeSpan.FromDays(1)));
                 options.OnRejected = WriteRejectionAsync;
             });
 
