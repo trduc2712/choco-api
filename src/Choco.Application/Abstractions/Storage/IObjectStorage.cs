@@ -3,7 +3,8 @@ namespace Choco.Application.Abstractions.Storage;
 public interface IObjectStorage
 {
     Task<Uri> CreateUploadUrlAsync(
-        string key, string contentType, TimeSpan expiresIn, CancellationToken cancellationToken = default);
+        string key, string contentType, long contentLength, TimeSpan expiresIn,
+        CancellationToken cancellationToken = default);
 
     Task<Uri> CreateDownloadUrlAsync(
         string key, TimeSpan expiresIn, CancellationToken cancellationToken = default);

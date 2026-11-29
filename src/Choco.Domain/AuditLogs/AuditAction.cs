@@ -35,5 +35,6 @@ public enum AuditAction
     UserCreated,
     AccessDenied,
     AuditLogRead,
-    MessageSent
+    MessageSent,
+    MediaCreated
 }

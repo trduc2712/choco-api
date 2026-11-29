@@ -10,5 +10,6 @@ public enum AuditTargetType
     Role,
     Request,
     AuditLog,
-    Message
+    Message,
+    Media
 }

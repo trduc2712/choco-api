@@ -24,4 +24,7 @@ internal sealed class RateLimitingOptions
 
     [Range(1, int.MaxValue, ErrorMessage = $"'{SectionName}:{nameof(DirectMessagesPerMinute)}' must be at least 1.")]
     public int DirectMessagesPerMinute { get; set; } = 30;
+
+    [Range(1, int.MaxValue, ErrorMessage = $"'{SectionName}:{nameof(MediaUploadsPerDay)}' must be at least 1.")]
+    public int MediaUploadsPerDay { get; set; } = 40;
 }

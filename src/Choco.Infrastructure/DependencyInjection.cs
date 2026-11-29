@@ -12,6 +12,7 @@ using Choco.Domain.CommentReactions;
 using Choco.Domain.Comments;
 using Choco.Domain.Conversations;
 using Choco.Domain.FeedbackEntries;
+using Choco.Domain.MediaItems;
 using Choco.Domain.Notifications;
 using Choco.Domain.PostLikes;
 using Choco.Domain.Posts;
@@ -80,6 +81,7 @@ public static class DependencyInjection
         services.AddScoped<IAuditLogRepository, AuditLogRepository>();
         services.AddScoped<IConversationRepository, ConversationRepository>();
         services.AddScoped<IMessageRepository, MessageRepository>();
+        services.AddScoped<IMediaRepository, MediaRepository>();
 
         services.AddOptions<AdministratorBootstrapOptions>()
             .Bind(configuration.GetSection(AdministratorBootstrapOptions.SectionName));

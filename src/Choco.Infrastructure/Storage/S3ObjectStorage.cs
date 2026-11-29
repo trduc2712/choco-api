@@ -23,7 +23,8 @@ internal sealed partial class S3ObjectStorage(
         new Uri(options.Value.ServiceUrl).Scheme == Uri.UriSchemeHttp ? Protocol.HTTP : Protocol.HTTPS;
 
     public async Task<Uri> CreateUploadUrlAsync(
-        string key, string contentType, TimeSpan expiresIn, CancellationToken cancellationToken = default)
+        string key, string contentType, long contentLength, TimeSpan expiresIn,
+        CancellationToken cancellationToken = default)
     {
         GetPreSignedUrlRequest request = new()
         {
@@ -34,6 +35,7 @@ internal sealed partial class S3ObjectStorage(
             ContentType = contentType,
             Expires = timeProvider.GetUtcNow().UtcDateTime.Add(expiresIn),
         };
+        request.Headers.ContentLength = contentLength;
 
         Uri url = new(await client.GetPreSignedURLAsync(request));
         LogUploadUrlCreated(StorageBucket.Uploads, key, expiresIn);
