@@ -61,20 +61,21 @@ internal sealed partial class S3ObjectStorage(
         return url;
     }
 
-    public async Task<bool> ExistsAsync(StorageBucket bucket, string key, CancellationToken cancellationToken = default)
+    public async Task<StoredObject?> GetInfoAsync(StorageBucket bucket, string key, CancellationToken cancellationToken = default)
     {
         try
         {
-            await client.GetObjectMetadataAsync(BucketName(bucket), key, cancellationToken);
+            GetObjectMetadataResponse response =
+                await client.GetObjectMetadataAsync(BucketName(bucket), key, cancellationToken);
             LogObjectFound(bucket, key);
 
-            return true;
+            return new StoredObject(response.ContentLength, response.Headers.ContentType);
         }
         catch (AmazonS3Exception exception) when (exception.StatusCode == HttpStatusCode.NotFound)
         {
             LogObjectNotFound(bucket, key);
 
-            return false;
+            return null;
         }
     }
 

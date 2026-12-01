@@ -24,7 +24,12 @@ internal sealed class MediaConfiguration : IEntityTypeConfiguration<Media>
         builder.Property(media => media.Status)
             .HasConversion<string>()
             .HasMaxLength(Media.StatusMaxLength)
+            .IsConcurrencyToken()
             .HasComment("Pending, Processing, Ready or Failed.");
+        builder.Property(media => media.UploadExpiresAt)
+            .HasComment("When the upload stops being accepted; media still Pending after this cannot be completed.");
+        builder.Property(media => media.VariantBytes)
+            .HasComment("Total size in bytes of the processed copies of the image; null until the media is Ready.");
 
         builder.HasIndex(media => media.StorageToken).IsUnique();
 

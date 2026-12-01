@@ -46,27 +46,27 @@ public sealed class S3ObjectStorageTests : IDisposable
     }
 
     [Fact]
-    public async Task WrittenObject_Exists()
+    public async Task WrittenObject_HasItsSizeAndContentType()
     {
         S3ObjectStorage storage = CreateStorage(TimeProvider.System);
         await storage.PutAsync(
             StorageBucket.Media, "existing-object", ToStream("content"), "image/webp", TestContext.Current.CancellationToken);
 
-        bool exists = await storage.ExistsAsync(
+        StoredObject? info = await storage.GetInfoAsync(
             StorageBucket.Media, "existing-object", TestContext.Current.CancellationToken);
 
-        exists.Should().BeTrue();
+        info.Should().Be(new StoredObject("content".Length, "image/webp"));
     }
 
     [Fact]
-    public async Task MissingObject_DoesNotExist()
+    public async Task MissingObject_HasNoInfo()
     {
         S3ObjectStorage storage = CreateStorage(TimeProvider.System);
 
-        bool exists = await storage.ExistsAsync(
+        StoredObject? info = await storage.GetInfoAsync(
             StorageBucket.Media, "missing-object", TestContext.Current.CancellationToken);
 
-        exists.Should().BeFalse();
+        info.Should().BeNull();
     }
 
     [Fact]
@@ -87,10 +87,10 @@ public sealed class S3ObjectStorageTests : IDisposable
         await storage.PutAsync(
             StorageBucket.Uploads, "uploaded-object", ToStream("content"), "image/webp", TestContext.Current.CancellationToken);
 
-        bool exists = await storage.ExistsAsync(
+        StoredObject? info = await storage.GetInfoAsync(
             StorageBucket.Media, "uploaded-object", TestContext.Current.CancellationToken);
 
-        exists.Should().BeFalse();
+        info.Should().BeNull();
     }
 
     [Fact]
@@ -101,10 +101,10 @@ public sealed class S3ObjectStorageTests : IDisposable
             StorageBucket.Media, "deleted-object", ToStream("content"), "image/webp", TestContext.Current.CancellationToken);
 
         await storage.DeleteAsync(StorageBucket.Media, "deleted-object", TestContext.Current.CancellationToken);
-        bool exists = await storage.ExistsAsync(
+        StoredObject? info = await storage.GetInfoAsync(
             StorageBucket.Media, "deleted-object", TestContext.Current.CancellationToken);
 
-        exists.Should().BeFalse();
+        info.Should().BeNull();
     }
 
     [Fact]
@@ -130,10 +130,10 @@ public sealed class S3ObjectStorageTests : IDisposable
         using HttpResponseMessage response = await _httpClient.PutAsync(url, body, TestContext.Current.CancellationToken);
 
         response.StatusCode.Should().Be(HttpStatusCode.OK);
-        (await storage.ExistsAsync(StorageBucket.Uploads, "url-uploaded-object", TestContext.Current.CancellationToken))
-            .Should().BeTrue();
-        (await storage.ExistsAsync(StorageBucket.Media, "url-uploaded-object", TestContext.Current.CancellationToken))
-            .Should().BeFalse();
+        (await storage.GetInfoAsync(StorageBucket.Uploads, "url-uploaded-object", TestContext.Current.CancellationToken))
+            .Should().Be(new StoredObject("content".Length, "image/webp"));
+        (await storage.GetInfoAsync(StorageBucket.Media, "url-uploaded-object", TestContext.Current.CancellationToken))
+            .Should().BeNull();
     }
 
     [Fact]

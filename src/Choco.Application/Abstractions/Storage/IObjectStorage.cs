@@ -9,7 +9,7 @@ public interface IObjectStorage
     Task<Uri> CreateDownloadUrlAsync(
         string key, TimeSpan expiresIn, CancellationToken cancellationToken = default);
 
-    Task<bool> ExistsAsync(StorageBucket bucket, string key, CancellationToken cancellationToken = default);
+    Task<StoredObject?> GetInfoAsync(StorageBucket bucket, string key, CancellationToken cancellationToken = default);
 
     Task<Stream?> GetAsync(StorageBucket bucket, string key, CancellationToken cancellationToken = default);
 

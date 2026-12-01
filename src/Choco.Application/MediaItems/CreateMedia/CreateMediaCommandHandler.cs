@@ -12,7 +12,8 @@ internal sealed class CreateMediaCommandHandler(
     ICurrentUser currentUser,
     IMediaRepository mediaRepository,
     IUnitOfWork unitOfWork,
-    IObjectStorage objectStorage) : ICommandHandler<CreateMediaCommand, CreatedMediaResponse>
+    IObjectStorage objectStorage,
+    TimeProvider timeProvider) : ICommandHandler<CreateMediaCommand, CreatedMediaResponse>
 {
     private static readonly TimeSpan UploadUrlLifetime = TimeSpan.FromMinutes(10);
 
@@ -25,7 +26,7 @@ internal sealed class CreateMediaCommandHandler(
             return Result<CreatedMediaResponse>.Failure(owner.Error);
         }
 
-        Media media = Media.Create(owner.Value, command.ContentType, command.Size);
+        Media media = Media.Create(owner.Value, command.ContentType, command.Size, timeProvider.GetUtcNow());
 
         mediaRepository.Add(media);
 

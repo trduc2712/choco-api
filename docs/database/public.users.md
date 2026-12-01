@@ -143,6 +143,8 @@ erDiagram
   bigint size
   varchar_16_ status
   varchar_26_ storage_token
+  timestamp_with_time_zone upload_expires_at
+  bigint variant_bytes
 }
 "public.messages" {
   uuid client_message_id

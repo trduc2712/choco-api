@@ -10,7 +10,7 @@
 | [public.conversations](public.conversations.md)         | 7       | Direct conversations between two users.                                                                                                                                   | BASE TABLE |
 | [public.feedback_entries](public.feedback_entries.md)   | 14      | Bug reports and suggestions about the app that signed-in users send, waiting for or finished with an administrator's triage.                                              | BASE TABLE |
 | [public.jobs](public.jobs.md)                           | 9       | Background work waiting to run, saved in the same transaction as the change that caused it. A row is deleted when its work succeeds and kept when it has failed for good. | BASE TABLE |
-| [public.media](public.media.md)                         | 8       | Images that users upload.                                                                                                                                                 | BASE TABLE |
+| [public.media](public.media.md)                         | 10      | Images that users upload.                                                                                                                                                 | BASE TABLE |
 | [public.messages](public.messages.md)                   | 7       | Text messages that users send in direct conversations.                                                                                                                    | BASE TABLE |
 | [public.notifications](public.notifications.md)         | 8       | Things that happened to a user, such as a new follower, shown to that user.                                                                                               | BASE TABLE |
 | [public.post_likes](public.post_likes.md)               | 4       | Active likes that users give to posts.                                                                                                                                    | BASE TABLE |
@@ -152,6 +152,8 @@ erDiagram
   bigint size
   varchar_16_ status
   varchar_26_ storage_token
+  timestamp_with_time_zone upload_expires_at
+  bigint variant_bytes
 }
 "public.messages" {
   uuid client_message_id

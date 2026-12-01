@@ -12,6 +12,8 @@ internal static class ErrorTypeExtensions
         ErrorType.Failure => StatusCodes.Status400BadRequest,
         ErrorType.Unauthorized => StatusCodes.Status401Unauthorized,
         ErrorType.Forbidden => StatusCodes.Status403Forbidden,
+        ErrorType.Gone => StatusCodes.Status410Gone,
+        ErrorType.UnprocessableContent => StatusCodes.Status422UnprocessableEntity,
         _ => StatusCodes.Status500InternalServerError
     };
 }

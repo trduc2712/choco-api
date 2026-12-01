@@ -120,7 +120,7 @@ public sealed class GetMediaTests : IClassFixture<ChocoApiFactory>, IAsyncLifeti
 
     private async Task<Media> AddMediaAsync(Guid ownerId)
     {
-        Media media = Media.Create(ownerId, "image/webp", 1024);
+        Media media = Media.Create(ownerId, "image/webp", 1024, ChocoApiFactory.StartTime);
         await _factory.ExecuteDbContextAsync(dbContext =>
         {
             dbContext.Add(media);

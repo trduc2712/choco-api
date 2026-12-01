@@ -42,4 +42,14 @@ public record Error
     {
         return new Error(code, description, ErrorType.Forbidden);
     }
+
+    public static Error Gone(string code, string description)
+    {
+        return new Error(code, description, ErrorType.Gone);
+    }
+
+    public static Error UnprocessableContent(string code, string description)
+    {
+        return new Error(code, description, ErrorType.UnprocessableContent);
+    }
 }

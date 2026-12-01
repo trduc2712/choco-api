@@ -75,6 +75,7 @@ public sealed class CreateMediaTests : IClassFixture<MediaApiFactory>, IAsyncLif
         media.ContentType.Should().Be("image/webp");
         media.Size.Should().Be("content".Length);
         media.Status.Should().Be(MediaStatus.Pending);
+        media.UploadExpiresAt.Should().Be(_now + Media.UploadWindow);
         media.CreatedAt.Should().Be(_now);
 
         Uri uploadUrl = new(body.UploadUrl);
@@ -85,8 +86,8 @@ public sealed class CreateMediaTests : IClassFixture<MediaApiFactory>, IAsyncLif
         using HttpResponseMessage upload = await UploadAsync(uploadUrl, "content");
         upload.StatusCode.Should().Be(HttpStatusCode.OK);
         IObjectStorage storage = _factory.Services.GetRequiredService<IObjectStorage>();
-        (await storage.ExistsAsync(StorageBucket.Uploads, media.StorageToken, TestContext.Current.CancellationToken))
-            .Should().BeTrue();
+        (await storage.GetInfoAsync(StorageBucket.Uploads, media.StorageToken, TestContext.Current.CancellationToken))
+            .Should().Be(new StoredObject("content".Length, "image/webp"));
 
         AuditLogEntry entry = (await GetAuditLogEntriesAsync()).Should().ContainSingle().Subject;
         entry.ActorId.Should().Be(user.Id);

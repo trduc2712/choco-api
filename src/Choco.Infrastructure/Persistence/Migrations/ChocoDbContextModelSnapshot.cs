@@ -536,6 +536,7 @@ namespace Choco.Infrastructure.Persistence.Migrations
                         .HasComment("Size in bytes the client declared.");
 
                     b.Property<string>("Status")
+                        .IsConcurrencyToken()
                         .IsRequired()
                         .HasMaxLength(16)
                         .HasColumnType("character varying(16)")
@@ -548,6 +549,16 @@ namespace Choco.Infrastructure.Persistence.Migrations
                         .HasColumnType("character varying(26)")
                         .HasColumnName("storage_token")
                         .HasComment("Random name of the image's files in object storage.");
+
+                    b.Property<DateTimeOffset>("UploadExpiresAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("upload_expires_at")
+                        .HasComment("When the upload stops being accepted; media still Pending after this cannot be completed.");
+
+                    b.Property<long?>("VariantBytes")
+                        .HasColumnType("bigint")
+                        .HasColumnName("variant_bytes")
+                        .HasComment("Total size in bytes of the processed copies of the image; null until the media is Ready.");
 
                     b.HasKey("Id")
                         .HasName("pk_media");
