@@ -2,6 +2,8 @@ using Choco.Application.Abstractions.Auditing;
 using Choco.Application.Abstractions.Authentication;
 using Choco.Application.Abstractions.Authorization;
 using Choco.Application.Abstractions.Behaviors;
+using Choco.Application.Abstractions.Jobs;
+using Choco.Application.MediaItems.ProcessMedia;
 
 using FluentValidation;
 
@@ -38,6 +40,8 @@ public static class DependencyInjection
         services.AddScoped<Comments.CommentPageReader>();
         services.AddScoped<Notifications.NotificationDispatcher>();
         services.AddScoped<IPermissionChecker, PermissionChecker>();
+
+        services.AddJob<ProcessMediaJob, ProcessMediaJobHandler>(ProcessMediaJob.Name);
 
         return services;
     }
