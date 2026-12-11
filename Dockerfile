@@ -17,6 +17,9 @@ RUN dotnet restore src/Choco.Presentation/Choco.Presentation.csproj -a $TARGETAR
 COPY --link . .
 RUN dotnet publish src/Choco.Presentation/Choco.Presentation.csproj \
         -c Release -a $TARGETARCH --no-restore -o /app -p:UseAppHost=false
+RUN mkdir /app/licenses \
+    && cp licenses/LGPL-3.0.txt licenses/GPL-3.0.txt /app/licenses/ \
+    && cp /root/.nuget/packages/netvips.native.linux-x64/*/THIRD-PARTY-NOTICES.md /app/licenses/libvips-third-party-notices.md
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0.14-noble-chiseled@sha256:c89a6a61f494f20a5ae302990e814627a8d91b332fd4a8e7c1707c2d4da9555d AS final
 WORKDIR /app
