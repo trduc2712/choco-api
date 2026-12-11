@@ -5,6 +5,7 @@ using Amazon.S3;
 
 using Choco.Application.Abstractions.Authentication;
 using Choco.Application.Abstractions.Authorization;
+using Choco.Application.Abstractions.Images;
 using Choco.Application.Abstractions.Jobs;
 using Choco.Application.Abstractions.Storage;
 using Choco.Domain.AuditLogs;
@@ -24,6 +25,7 @@ using Choco.Domain.UserFollows;
 using Choco.Domain.Users;
 using Choco.Infrastructure.Authentication;
 using Choco.Infrastructure.Health;
+using Choco.Infrastructure.Images;
 using Choco.Infrastructure.Jobs;
 using Choco.Infrastructure.Options;
 using Choco.Infrastructure.Persistence;
@@ -122,6 +124,7 @@ public static class DependencyInjection
         });
 
         services.AddSingleton<IObjectStorage, S3ObjectStorage>();
+        services.AddSingleton<IImageProcessor, NetVipsImageProcessor>();
 
         services.AddOptions<JobsOptions>()
             .Bind(configuration.GetSection(JobsOptions.SectionName))

@@ -11,10 +11,13 @@ public sealed class Media : AggregateRoot, IAuditable
     public const int ContentTypeMaxLength = 32;
     public const int StorageTokenLength = 26;
     public const int StatusMaxLength = 16;
+    public const long MaxPixels = 40_000_000;
+    public const int MaxSide = 8192;
 
     private const string StorageTokenAlphabet = "abcdefghijklmnopqrstuvwxyz234567";
 
     public static readonly IReadOnlyList<string> AllowedContentTypes = ["image/jpeg", "image/png", "image/webp"];
+    public static readonly IReadOnlyList<int> VariantWidths = [320, 640, 1080];
     public static readonly TimeSpan UploadWindow = TimeSpan.FromHours(1);
 
     public Guid OwnerId { get; private set; }
